@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppNova - Kho ứng dụng</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+      </span>
+      <span>AppNova</span>
+    </a>
+    <nav>
+      <a class="active" href="#apps">Ứng dụng</a>
+      <a href="#plans">Gói dịch vụ</a>
+      <a href="#footer">Hỗ trợ</a>
+    </nav>
+    <button class="cart-button" id="cartButton" type="button">
+      <span>Giỏ hàng</span>
+      <b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">KHO ỨNG DỤNG CHỌN LỌC</p>
+        <h1>Công cụ tốt hơn.<br><span>Làm việc thông minh hơn.</span></h1>
+        <p>Khám phá phần mềm máy tính và ứng dụng di động giúp bạn sáng tạo, làm việc và quản lý cuộc sống hiệu quả.</p>
+        <a class="primary-button" href="#apps">Khám phá ứng dụng <span>→</span></a>
+      </div>
+      <div class="hero-preview">
+        <div class="preview-window">
+          <div class="preview-bar"><i></i><i></i><i></i></div>
+          <div class="preview-body">
+            <aside>
+              <b></b><b></b><b></b><b></b>
+            </aside>
+            <div class="preview-content">
+              <div class="preview-title"></div>
+              <div class="preview-stats"><b></b><b></b><b></b></div>
+              <div class="preview-chart">
+                <svg viewBox="0 0 300 100" aria-hidden="true">
+                  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c63ff" stop-opacity=".35"/><stop offset="1" stop-color="#6c63ff" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 78 C35 72 42 48 78 55 C112 62 118 30 150 40 C183 50 194 18 226 28 C260 38 272 12 300 18 L300 100 L0 100Z" fill="url(#area)"/>
+                  <path d="M0 78 C35 72 42 48 78 55 C112 62 118 30 150 40 C183 50 194 18 226 28 C260 38 272 12 300 18" fill="none" stroke="#6c63ff" stroke-width="4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-app app-one">N</div>
+        <div class="floating-app app-two">P</div>
+        <div class="floating-app app-three">S</div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <span>Được tin dùng bởi</span>
+      <strong>FPT</strong><strong>Viettel</strong><strong>VINAMILK</strong><strong>VNPT</strong><strong>VNPAY</strong>
+    </section>
+
+    <section class="apps-section" id="apps">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BÁN CHẠY</p>
+          <h2>Ứng dụng nổi bật</h2>
+        </div>
+        <div class="filters">
+          <button class="filter active" type="button" data-platform="all">Tất cả</button>
+          <button class="filter" type="button" data-platform="desktop">Máy tính</button>
+          <button class="filter" type="button" data-platform="mobile">Di động</button>
+        </div>
+      </div>
+      <div class="app-grid" id="appGrid"></div>
+    </section>
+
+    <section class="plans" id="plans">
+      <div class="plan-copy">
+        <p class="eyebrow">GIẢI PHÁP DOANH NGHIỆP</p>
+        <h2>Một gói,<br>mọi công cụ bạn cần.</h2>
+        <p>Truy cập toàn bộ ứng dụng với bản quyền chính thức, hỗ trợ 24/7 và cập nhật liên tục.</p>
+      </div>
+      <div class="plan-card">
+        <span>GÓI HỘI VIÊN</span>
+        <strong><b>299.000đ</b><small>/ tháng</small></strong>
+        <ul>
+          <li>Giấy phép lên đến 5 thiết bị</li>
+          <li>Cập nhật ứng dụng miễn phí</li>
+          <li>Hỗ trợ ưu tiên</li>
+        </ul>
+        <button id="planButton" type="button">Đăng ký gói này</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Giỏ hàng</h2>
+      <button id="closeCart" type="button" aria-label="Đóng">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div><span>Tổng cộng</span><strong id="cartTotal">0đ</strong></div>
+      <button id="checkoutButton" type="button">Thanh toán</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <footer id="footer">
+    <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>AppNova</span></a>
+    <p>© 2026 AppNova. Kho ứng dụng cho mọi thiết bị.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
